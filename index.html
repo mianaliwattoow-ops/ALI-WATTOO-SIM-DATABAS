@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI WATTOO SIM DATABASE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#080b20,#152c48);
+ color:white;text-align:center;
+ padding:25px 15px;
+}
+.container{
+ max-width:450px;margin:35px auto;
+ background:#18243a;padding:25px;
+ border-radius:20px;
+ box-shadow:0 0 25px #00bfff55;
+}
+h1{color:#31d9ff;font-size:27px}
+input{
+ width:100%;padding:15px;
+ border:2px solid #31d9ff;
+ border-radius:10px;
+ background:#101a2c;color:white;
+ font-size:16px;margin:15px 0;
+}
+button{
+ padding:13px 25px;
+ background:#00bfff;color:#00101b;
+ border:0;border-radius:10px;
+ font-size:16px;font-weight:bold;
+}
+.result{
+ margin-top:20px;padding:15px;
+ background:#101a2c;border-radius:12px;
+ line-height:2;
+}
+small{color:#9db6ce}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ALI WATTOO</h1>
+<h3>SIM DEMO DATABASE</h3>
+<p>Search Sample Records</p>
+
+<input id="search" placeholder="Enter demo ID">
+<button onclick="searchRecord()">SEARCH</button>
+
+<div class="result" id="result">
+Your demo result will appear here.
+</div>
+<br>
+<small>Educational Demo Only | No Real SIM Data</small>
+</div>
+
+<script>
+const records = {
+ "DEMO001":{
+  name:"Sample User 1",
+  number:"03XX-XXX0001",
+  network:"Demo Network"
+ },
+ "DEMO002":{
+  name:"Sample User 2",
+  number:"03XX-XXX0002",
+  network:"Demo Network"
+ }
+};
+
+function searchRecord(){
+ let key=document.getElementById("search").value.trim().toUpperCase();
+ let r=records[key];
+ document.getElementById("result").innerHTML=r
+ ? "Name: "+r.name+"<br>Number: "+r.number+"<br>Network: "+r.network
+ : "No demo record found!";
+}
+</script>
+</body>
+</html>
